@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twinlight Atlas — Spot the Difference</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='5' width='15' height='22' rx='3' fill='%23e4572e'/%3E%3Crect x='15' y='5' width='15' height='22' rx='3' fill='%232a9d8f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span class="bm-a"></span><span class="bm-b"></span></div>
+      <div class="brand-text">
+        <h1>Twinlight Atlas</h1>
+        <p id="level-name">Spot the difference</p>
+      </div>
+    </div>
+    <div class="hud-stats">
+      <div class="stat stat-remain" title="Differences still hiding">
+        <span class="stat-label">Still hiding</span>
+        <span class="stat-value"><span id="remain-count">–</span><span class="stat-sub" id="remain-total"></span></span>
+        <span id="remain-pips" aria-hidden="true"></span>
+      </div>
+      <div class="stat" title="Score">
+        <span class="stat-label">Score</span>
+        <span class="stat-value" id="score-value">0</span>
+        <span class="stat-sub" id="combo-value"></span>
+      </div>
+      <div class="stat stat-time" title="Time left">
+        <span class="stat-label">Time</span>
+        <span class="stat-value" id="time-value">–</span>
+        <span class="time-bar"><span id="time-fill"></span></span>
+      </div>
+      <div class="stat" title="Mistakes left">
+        <span class="stat-label">Hearts</span>
+        <span class="stat-value hearts" id="hearts-value">♥♥♥♥♥</span>
+        <span class="stat-sub" id="mistake-value"></span>
+      </div>
+    </div>
+    <nav class="hud-actions">
+      <button id="btn-hint" type="button" title="Hint (H) — costs 150 points">✦ Hint <span id="hint-count"></span></button>
+      <button id="btn-lens" type="button" title="Magnifier lens (Z)" aria-pressed="false">◎ Lens</button>
+      <button id="btn-pause" type="button" title="Pause (P)">❚❚ Pause</button>
+      <button id="btn-help" type="button" title="How to play (?)">? Help</button>
+      <button id="btn-sound" type="button" title="Sound (M)" aria-pressed="true">♪ Sound</button>
+      <button id="btn-atlas" type="button" title="Atlas / level select (Esc)">▦ Atlas</button>
+    </nav>
+  </header>
+
+  <main id="stage">
+    <figure class="panel" id="panel-a-wrap">
+      <canvas id="panel-a" width="600" height="450"></canvas>
+      <figcaption><span class="panel-tag">Original</span><span class="panel-place" id="place-a"></span></figcaption>
+    </figure>
+    <div id="stage-divider" aria-hidden="true"><span>vs</span></div>
+    <figure class="panel" id="panel-b-wrap">
+      <canvas id="panel-b" width="600" height="450"></canvas>
+      <figcaption><span class="panel-tag tag-b">Twin</span><span class="panel-place" id="place-b"></span></figcaption>
+    </figure>
+    <div id="toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <footer id="footbar">
+    <span id="progress-line">Click a difference on either picture.</span>
+    <span class="keys-hint">Mouse click · Arrows + Enter mark · Tab switch picture · H hint · Z lens · P pause</span>
+  </footer>
+
+  <section id="overlay" hidden>
+    <div id="overlay-card"></div>
+  </section>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
